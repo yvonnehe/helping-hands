@@ -7,7 +7,7 @@ export const config = { maxDuration: 30 };
 type Body = {
     name: string;
     email: string;
-    childName: string;
+    type: "fadder" | "fastgiver";
     reference: string;
     consent: boolean;
     consentText: string;
@@ -15,13 +15,6 @@ type Body = {
 };
 
 const FROM = `Helping Hands <${process.env.INFO_EMAIL}>`;
-
-// Hvilken type registrering ut fra referansens prefiks.
-function typeAvValg(reference: string): "generell" | "forslag" | "barn" {
-    if (reference.startsWith("fadder-generell")) return "generell";
-    if (reference.startsWith("fadder-forslag")) return "forslag";
-    return "barn";
-}
 
 async function registerSponsorHandler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method !== "POST") {
@@ -34,22 +27,21 @@ async function registerSponsorHandler(req: NextApiRequest, res: NextApiResponse)
         return res.status(400).json({ error: "Mangler navn, e-post eller samtykke" });
     }
 
-    const valg = typeAvValg(body.reference);
+    const erFastGiver = body.type === "fastgiver";
 
-    const internBarn =
-        valg === "generell" ? "Der behovet er størst"
-            : valg === "forslag" ? "Vårt forslag (ikke valgt barn)"
-                : body.childName;
+    const internType = erFastGiver ? "Fast giver (der behovet er størst)" : "Fadder (matches manuelt)";
 
-    const giverTakk =
-        valg === "generell" ? "Tusen takk for at du vil støtte der behovet er størst."
-            : valg === "forslag" ? "Tusen takk for at du vil bli fadder."
-                : `Tusen takk for at du vil bli fadder for ${body.childName}.`;
+    const giverTakk = erFastGiver
+        ? "Tusen takk for at du vil støtte der behovet er størst."
+        : "Tusen takk for at du vil bli fadder.";
 
-    const giverOppfolging =
-        valg === "generell" ? "Vi holder deg oppdatert om arbeidet vårt."
-            : valg === "forslag" ? "Vi finner et barn som passer, og tar kontakt med informasjon om fadderbarnet ditt."
-                : "Vi tar kontakt med informasjon om fadderbarnet ditt.";
+    const giverOppfolging = erFastGiver
+        ? "Vi holder deg oppdatert om arbeidet vårt."
+        : "Vi matcher deg med en familie eller et barn der behovet er størst, og tar kontakt med informasjon til deg.";
+
+    const emneGiver = erFastGiver
+        ? "Takk for at du vil bli fast giver - Helping Hands"
+        : "Takk for at du vil bli fadder - Helping Hands";
 
     try {
         const transporter = nodemailer.createTransport({
@@ -72,14 +64,14 @@ async function registerSponsorHandler(req: NextApiRequest, res: NextApiResponse)
         const intern = transporter.sendMail({
             from: FROM,
             to: process.env.INFO_EMAIL,
-            subject: `Ny fadderregistrering - ${body.name} (${body.reference})`,
+            subject: `Ny registrering - ${body.name} (${body.reference})`,
             text: `
-        Ny fadderregistrering via Vipps Donasjoner
+        Ny registrering via Vipps Donasjoner
 
         Navn: ${body.name}
         E-post: ${body.email}
 
-        Valg: ${internBarn}
+        Type: ${internType}
         Referanse: ${body.reference}
 
         Samtykke: ${body.consentText}
@@ -88,6 +80,7 @@ async function registerSponsorHandler(req: NextApiRequest, res: NextApiResponse)
         ----------------------------
         Avtalen opprettes av giveren i Vipps. Avstem den faktiske
         donasjonen mot referansen via Vipps Report-API.
+        ${erFastGiver ? "" : "Husk å matche denne giveren med en familie eller et barn."}
       `,
         });
 
@@ -95,7 +88,7 @@ async function registerSponsorHandler(req: NextApiRequest, res: NextApiResponse)
         const bekreftelse = transporter.sendMail({
             from: FROM,
             to: body.email,
-            subject: "Takk for at du vil bli fadder - Helping Hands",
+            subject: emneGiver,
             text: `Hei ${body.name},
 
 ${giverTakk}

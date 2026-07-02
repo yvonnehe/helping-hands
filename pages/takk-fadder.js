@@ -10,7 +10,8 @@ const TakkFadder = () => {
   const [vippsLenke, setVippsLenke] = useState("");
 
   const ref = typeof router.query.ref === "string" ? router.query.ref : "";
-  const name = typeof router.query.name === "string" ? router.query.name : "";
+  const type = typeof router.query.type === "string" ? router.query.type : "";
+  const erFastGiver = type === "fastgiver";
 
   useEffect(() => {
     if (ref) setVippsLenke(buildDonasjonerLenke(ref));
@@ -32,8 +33,8 @@ const TakkFadder = () => {
               <p>
                 Siste steg er å sette opp den faste donasjonen i Vipps. Der velger
                 du selv beløp og trekkdato.{" "}
-                {name
-                  ? `Takk for at du blir fadder for ${name}!`
+                {erFastGiver
+                  ? "Takk for at du blir fast giver!"
                   : "Takk for at du blir fadder!"}
               </p>
               <a
@@ -45,10 +46,11 @@ const TakkFadder = () => {
                 Åpne Vipps og fullfør
               </a>
               <p style={{ marginTop: "1.5rem" }}>
-                Når avtalen er på plass, tar vi kontakt med informasjon om
-                fadderbarnet ditt.
+                {erFastGiver
+                  ? "Når avtalen er på plass, holder vi deg oppdatert om arbeidet vårt."
+                  : "Når avtalen er på plass, matcher vi deg med en familie eller et barn og tar kontakt med informasjon til deg."}
               </p>
-              <a href="/" className="sponsor-link sunshinelink">
+              <a href="/" className="sponsor-link sunshinelink buttonlink">
                 Tilbake til forsiden
               </a>
             </>
@@ -56,7 +58,7 @@ const TakkFadder = () => {
             <>
               <h2>Noe mangler</h2>
               <p>Vi fant ingen registrering å fullføre. Prøv å bli fadder på nytt.</p>
-              <a href="/fadderordning" className="sponsor-link sunshinelink">
+              <a href="/fadderordning" className="sponsor-link sunshinelink buttonlink">
                 Til fadderordningen
               </a>
             </>

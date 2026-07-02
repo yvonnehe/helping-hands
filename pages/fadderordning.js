@@ -1,115 +1,159 @@
 import NextHead from "../components/NextHead";
-import Fadderbarn from "../components/Fadderbarn";
-import Andre from "../components/Andre";
-import MerInfo from "../components/MerInfo";
-import { useState } from "react";
+
+// Sett tilbake til null når placeholderen skal skjules.
+const sponsorQuote = null;
+
+// Når dere har et ekte sitat, kan sponsorQuote for eksempel se slik ut:
+//
+// const sponsorQuote = {
+//   image: "/PORTRETT.jpg",
+//   imageAlt: "Portrett av navn",
+//   quote: "Sitat her.",
+//   name: "Navn",
+//   role: "Rolle eller kort forklaring",
+// };
+
+// const sponsorQuote = {
+//   image: "/PHOTO-2024-07-29-14-24-30.jpg",
+//   imageAlt: "Midlertidig placeholder-bilde",
+//   quote:
+//     "Støtten har betydd mye for familien vår. Det har gitt barna mulighet til å gå på skole og gjort hverdagen litt tryggere.",
+//   name: "Navn kommer",
+//   role: "Tanzania",
+// };
+
 
 const Fadderordning = () => {
-  const [Id, setId] = useState(null);
-  const [Img, setImg] = useState(null);
-  const [Name, setName] = useState(null);
-  const [Desc, setDesc] = useState(null);
-  const [Amount, setAmount] = useState(null);
-
   return (
     <>
-      <NextHead 
-        title="Fadderordning - Helping Hands" 
-        description="Bli fadder og gi barn og unge i Tanzania muligheten til skolegang gjennom Helping Hands fadderordning."
+      <NextHead
+        title="Fadderordning - Helping Hands"
+        description="Bli fadder for et barn eller en familie i Tanzania, og støtt dem over tid."
       />
 
+      {/* Stripe 1, beige: intro, matching, CTA og bilder */}
       <div className="omfadder">
-        <div className="con omfadder--padding"> 
-        <h2>Fadderordning</h2>
-        <h3>Om fadderordningen</h3>
-        <p className="fadderp">
-          Som fadder gir du et barn i Tanzania noe som varer, nemlig skolegang. 
-          Hver måned dekker du skole, utstyr og uniform, og følger barnet gjennom 
-          skoleårene. I noen tilfeller hjelper vi også familier som står i en 
-          spesielt vanskelig situasjon.
-        </p>
-        <p className="fadderp">
-          Vil du ikke binde deg til ett bestemt barn, kan du bli månedlig giver. 
-          Da fordeler vi støtten din der behovet er størst, for eksempel til barn 
-          uten fadder, ved sykdom eller i andre krevende situasjoner. Det velger 
-          du rett i skjemaet.
-        </p>
-        {/* <p className="fadderp">
-          <a href="/vipps-fadder" className="sponsor-link sunshinelink">
-            Fyll ut dette skjemaet dersom du ønsker å bli fadder</a>, 
-            så tar vi kontakt med deg!
-        </p> */}
-        <p className="fadderp">
-          Bli fadder i dag, og gi et barn muligheten til å fullføre skolen.
-        </p>
-        <a
-          href={`/vipps-fadder`}
-          className="btn btn--sponsor"
-        >
-          Bli fadder 
-        </a>
-      </div>
-      </div>
-      <div className="ledigefadder con">
-        <h3>Venter på fadder</h3>
-        <Fadderbarn setId={setId} setImg={setImg} setName={setName} setDesc={setDesc} setAmount={setAmount} />
-        {Img && (
-          <MerInfo
-            Id={Id}
-            Img={Img}
-            setImg={setImg}
-            Name={Name}
-            Desc={Desc}
-          />
-        )}
-      </div>
-      {/* <div className="andrefadder">
-        <div className="con andrefadder--padding">
-        <h3>Andre med behov for ekstra støtte</h3>
-        <Andre setId={setId} setImg={setImg} setName={setName} setDesc={setDesc} setAmount={setAmount} />
-        {Img && (
-          <MerInfo
-            Id={Id}
-            Img={Img}
-            setImg={setImg}
-            Name={Name}
-            Desc={Desc}
-          />
-        )}
-        </div>
-      </div> */}
-      <div className="faqfadder con">
-        <h3>Fadderordning FAQ - vanlig stilte spørsmål</h3>
-        <h4 className="h4-questions">
-          Hva er det jeg betaler for når jeg er fadder for et barn/en ungdom?
-        </h4>
-        <p className="fadderp">
-          Når du blir fadder for et barn, vil det stå oppført hva som er inkludert 
-          i beløpet du betaler. Vanligvis dekker dette skolekostnader, skoleutstyr 
-          og skoleuniform. Skolekostnadene varierer fra skole til skole.{" "}
-        </p>
-        <h4 className="h4-questions">
-          Hva skjer dersom jeg ikke lenger har mulighet til å være fadder?
-        </h4>
-        <p className="fadderp">
-          Hvis du må avslutte, står ikke barnet plutselig uten skolegang. Vi 
-          forplikter oss til barna vi har tatt inn, og følger dem videre. Samtidig 
-          er det de faste fadderne som avgjør hvor mange nye barn vi kan si ja til. 
-          Vi vet at livet går i faser, så si fra i god tid hvis du må stoppe, så 
-          finner vi en løsning sammen.
-        </p>
-        <h4 className="h4-questions">Hvor ofte får jeg oppdateringer om fadderbarnet mitt?</h4>
-        <p className="fadderp">
-          Hvor mange oppdateringer du får, kan variere. Noen barn og ungdommer 
-          bor i nærheten av prosjektlederen vår, Gladness, i Tanzania og/eller 
-          trenger ekstra oppfølging. Andre studerer langt unna, og det kan 
-          gjøre oppfølgingen mer sporadisk.
+        <div className="con omfadder--padding">
+          <h2>Fadderordning</h2>
+          <h3>Bli fadder for en familie eller et barn</h3>
 
-          Vi gjør vårt beste for å holde fadderne oppdatert, men det er 
-          viktig å vite at dette arbeidet skjer på frivillig basis og uten lønn. 
-          Det betyr samtidig at alle pengene går direkte til barnet ditt og 
-          til formålet vi har beskrevet.
+          <p className="fadderp">
+            Som fadder støtter du et barn eller en familie i Tanzania over tid. Bidraget
+            ditt går til det de trenger mest i hverdagen, enten det handler om skolegang,
+            helse eller andre viktige ting. Akkurat nå venter flere familier på en fadder.
+          </p>
+
+          <p className="fadderp">
+            Vi kobler deg med en familie eller et barn der støtten trengs mest. Underveis
+            får du personlige oppdateringer fra Tanzania, slik at du får se hvem du hjelper
+            og hva støtten din betyr.
+          </p>
+
+          <a href="/vipps-fadder?type=fadder" className="btn btn--sponsor">
+            Bli fadder
+          </a>
+
+          <div className="img-grid">
+            <div className="img-wrap">
+              <img
+                src="/PHOTO-2024-07-29-14-24-30.jpg"
+                alt="Barn med hendene i været på en skole i Tanzania"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div className="img-wrap">
+              <img
+                src="/PHOTO-2024-07-29-14-24-27.jpg"
+                alt="Barn som løper og smiler på en skole i Tanzania"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div className="img-wrap">
+              <img
+                src="/PHOTO-2024-07-29-14-24-30 2.jpg"
+                alt="Barn i uniform som smiler på en skole i Tanzania"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Stripe 2, hvit: hva fadderskapet betyr, med sitat */}
+      <div className="omfadder2 con">
+        <h3>Hva du er med på</h3>
+
+        <p className="fadderp">
+          Når barna får gå på skole, får de mer enn kunnskap. De får en fast hverdag,
+          venner å vokse opp med og ferdigheter de kan ta med seg videre i livet.
         </p>
+
+        <p className="fadderp">
+          Er du fadder for et barn, følger du barnets skolegang over tid. Er du fadder
+          for en familie, støtter du hele hjemmet, slik at familien kan bruke bidraget
+          på det som er viktigst for dem.
+        </p>
+
+        {sponsorQuote && (
+          <div className="fadder-sitat">
+            <img
+              className="fadder-sitat__bilde"
+              src={sponsorQuote.image}
+              alt={sponsorQuote.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+
+            <blockquote className="fadder-sitat__tekst">
+              <p>«{sponsorQuote.quote}»</p>
+              <footer>
+                {sponsorQuote.name}
+                {sponsorQuote.role && <span>, {sponsorQuote.role}</span>}
+              </footer>
+            </blockquote>
+          </div>
+        )}
+      </div>
+
+      {/* Stripe 3, beige: oppfølging, tillit og avslutning */}
+      <div className="omfadder">
+        <div className="con omfadder--padding">
+          <h3>Slik følger vi opp</h3>
+
+          <p className="fadderp">
+            På bakken i Tanzania er det Gladness som følger opp familiene. Hun
+            kjenner dem, snakker språket, og er innom for å se hvordan det går både
+            hjemme og på skolen.
+          </p>
+
+          <p className="fadderp">
+            Barnas personvern er viktig for oss. Som fadder får du oppdateringene privat,
+            direkte fra oss. På den måten kan du følge med på det du er med på, samtidig
+            som vi tar vare på barnas historier og personvern.
+          </p>
+
+          <p className="fadderp">
+            Arbeidet vårt i Tanzania er tildelt Barn av Jorden-prisen, og vi følger
+            tett opp for å sikre at hjelpen kommer fram dit den skal.
+          </p>
+
+          <a href="/vipps-fadder?type=fadder" className="btn btn--sponsor fadder-cta">
+            Bli fadder
+          </a>
+
+          <p className="fadderp">
+            Du kan også gi fast hver måned, og la oss bruke bidraget der det trengs
+            mest.{" "}
+            <a className="sunshinelink buttonlink" href="/vipps-fadder?type=fastgiver">
+              Bli fast giver.
+            </a>
+          </p>
+        </div>
       </div>
     </>
   );

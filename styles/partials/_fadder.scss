@@ -6,34 +6,38 @@
   }
 }
 
-.ledigefadder {
-  padding: 30px;
-}
-
-.andrefadder {
-  // background-color: #f7f4f4;
-
-  &--padding {
-    padding: 30px;
-  }
-}
-
-.faqfadder {
-  background-color: #f7f4f4;
+.omfadder2 {
   padding: 30px;
   padding-bottom: 50px;
 }
 
-.h4-questions {
-  font-weight: 600;
+/* CTA */
+.fadder-cta {
+  margin-top: 1rem;
 }
 
-.sponsor-link {
-  padding: 0;
+/* Sitatstripe, tas i bruk sammen med kommentaren i JSX-en */
+.fadder-sitat {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-direction: column;
+}
+
+.fadder-sitat__bilde {
+  width: 100%;
+  max-width: 220px !important;
+  border-radius: 50%;
 }
 
 @media screen and (min-width: 768px) {
+  .fadder-sitat {
+    flex-direction: row;
+  }
+}
+
+@media screen and (min-width: 930px) {
   .fadderp {
-    width: 85%;
+    width: 80%;
   }
 }
