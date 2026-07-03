@@ -14,12 +14,12 @@ export default function Home() {
       <div className="hero">
         <div className="con">
         <div className="hero__content">
-          <h1>Gi skolegang i gave</h1>
+          <h1>Gi støtte som gjør en forskjell</h1>
           <h2 className="hero__p">
-            Du kan støtte et barns skolegang gjennom vår fadderordning
+            Som fadder kan du støtte et barn eller en familie i Tanzania
           </h2>
           <a className="btn btn--orange" href="/fadderordning" aria-label="Les mer om vår fadderordning">
-            LES MER
+            Bli fadder
           </a>
         </div>
         </div>
@@ -31,7 +31,7 @@ export default function Home() {
           <div className="col-lg-1 col-md-0"></div>
           <div className="section1__1 col-lg-5 col-md-4 col-sm-12 my-auto">
             <h3>
-              Vil du bidra med å støtte barn og ungdom i skolegang i Tanzania?
+              Vil du være med og gjøre en forskjell for barn og familier i Tanzania?
             </h3>
           </div>
           <div className="section1__2 col-lg-3 col-md-4 col-sm-6">
@@ -43,8 +43,8 @@ export default function Home() {
             >
               <div className="boximage boximage--vipps"></div>
               <div className="boxtext boxtext--bidra">
-                <h4>Støtt med VIPPS</h4>
-                <p>Vipps til 13947 - Støtt oss med valgfritt beløp</p>
+                <h4>Gi en gave med Vipps</h4>
+                <p>Vipps til 13947. Du velger selv beløpet.</p>
               </div>
             </a>
           </div>
@@ -54,8 +54,8 @@ export default function Home() {
               <div className="boxtext boxtext--bidra">
                 <h4>Bli fadder</h4>
                 <p>
-                  Du kan velge om du vil være Fadder for et spesifikt barn, eller
-                  støtte vårt arbeid med et valgfritt månedlig beløp.
+                  Som fadder støtter du et barn eller en familie i Tanzania over tid. 
+                  Du får personlige oppdateringer fra oss underveis.
                 </p>
               </div>
             </a>
