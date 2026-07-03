@@ -15,16 +15,20 @@ const Prosjekter = () => {
             <h2>Våre prosjekter</h2>
             <h3>Hva vi jobber med</h3>
             <p>
-              Helping Hands jobber først og fremst med å gi barn og ungdom tilgang til utdanning. 
-              Vi ønsker også å støtte voksne som står utenfor arbeidslivet, slik at de kan komme seg i jobb. 
-              Grunntanken bak alle våre prosjekter er hjelp til selvhjelp – vi ønsker at menneskene vi gir muligheter til, 
-              skal kunne klare seg på egen hånd i fremtiden. Målet er ikke at de skal bli avhengige av oss.
+              I Helping Hands bygger arbeidet vårt på hjelp til selvhjelp. 
+              Vi ønsker å gi barn, ungdom og familier i Tanzania støtte som 
+              kan gjøre en forskjell i hverdagen, og samtidig gi flere muligheter videre.
             </p>
             <p>
-              Mange familier har ikke råd til å betale skolepenger for barna sine, og får derfor hjelp gjennom oss. 
-              Vi møter ofte barn som mangler nødvendig skoleutstyr, som for eksempel sekk, skolebøker, skrivesaker og riktig skoleuniform. 
-              Vi sørger for at disse barna får samme muligheter til skolegang som andre barn. 
-              Fullfører de skolegangen, øker sjansen for at de kan få jobb og bygge et selvstendig liv.
+              Skolegang er en viktig del av arbeidet vårt. Når en familie ikke 
+              har mulighet til å dekke det som trengs, kan vi være med og 
+              gjøre det mulig for barna å gå på skolen og fullføre utdanningen sin.
+            </p>
+            <p>
+              Noen ganger støtter vi et enkelt barn. Andre ganger støtter vi en 
+              hel familie, slik at familien selv kan bruke hjelpen der den trengs 
+              mest. Målet er at støtten skal gi mennesker bedre mulighet til å 
+              klare seg selv over tid.
             </p>
           </div>
           <div className="col-md-6 my-auto">
@@ -51,15 +55,14 @@ const Prosjekter = () => {
           <div className="col-md-6">
             <h3>Vi ønsker ikke at noen skal bli forbigått</h3>
             <p>
-              Selv om vårt hovedfokus er utdanning, møter vi også mennesker i akutte og vanskelige livssituasjoner. 
-              Vi ønsker ikke å snu ryggen til dem. Dersom vi treffer personer som sliter med sykdom og mangler midler til nødvendig helsehjelp, 
-              ønsker vi å bistå også dem. Målet er å hjelpe dem tilbake til god helse, slik at de igjen kan delta i arbeidslivet.
+              Vi møter også mennesker i akutte og vanskelige situasjoner, og vi ønsker ikke å snu ryggen til noen. 
+              Møter vi noen som er syke og ikke har råd til nødvendig helsehjelp, hjelper vi også dem, 
+              slik at de kan bli friske og komme seg tilbake til hverdagen.
             </p>
             <p>
-              Vi har også et sterkt fokus på familieplanlegging og reproduktiv helse. 
-              I samarbeid med lokalt helsepersonell har vi arrangert kurs der det deles ut informasjon, 
-              gratis prevensjon og tilbys gratis HIV-testing. Det er viktig for oss at kvinnene vi møter får tilgang til kunnskap 
-              og ressurser, slik at de står bedre rustet til å ta egne, trygge valg for sin kropp og sin fremtid.
+              Vi er også opptatt av familieplanlegging og seksuell helse. 
+              Sammen med lokalt helsepersonell har vi holdt kurs med informasjon, gratis prevensjon og gratis HIV-testing. 
+              Vi vil at kvinnene vi møter skal ha kunnskapen og muligheten til å ta trygge valg for seg selv og framtiden sin.
             </p>
             <p>
               <a className="buttonlink sunshinelink" href="/dette-har-vi-fatt-til-sammen">
