@@ -8,7 +8,7 @@ export default function Home() {
     <>
       <NextHead 
         title="Helping Hands" 
-        description="Helping Hands er en veldedig organisasjon som jobber med å få barn og ungdom i skolegang i Tanzania."
+        description="Helping Hands gir støtte i Tanzania som kan gjøre en forskjell i hverdagen og gi mennesker bedre mulighet til å klare seg selv."
       />
 
       <div className="hero">
@@ -120,9 +120,9 @@ export default function Home() {
               <div className="boxtext boxtext--suksess">
                 <h4>Skolegang og høyere utdanning</h4>
                 <p>
-                  Mange barn er ikke på skolen på grunn av dårlig økonomi eller
-                  manglende utstyr. Ved hjelp av mange faddere, har vi betalt for
-                  skolegang og utdanning til over 160 barn og unge.
+                  Mange barn får ikke gå på skole fordi familien ikke har råd. Ved
+                  hjelp av faddere og givere har vi støttet skolegang og utdanning
+                  for over 160 barn og unge.
                 </p>
               </div>
             </a>
@@ -134,8 +134,8 @@ export default function Home() {
                 <h4>Miriam</h4>
                 <p>
                   Miriam ble plutselig lam fra livet og ned da hun var 15 år. Vi
-                  har støttet henne med fysioterapi i over 2 år, hun kan nå gå
-                  igjen. Les om hennes sterke historie.{" "}
+                  støttet henne med fysioterapi i over to år, og i dag kan hun gå
+                  igjen. Les hennes sterke historie.{" "}
                 </p>
               </div>
             </a>
@@ -146,9 +146,9 @@ export default function Home() {
               <div className="boxtext boxtext--suksess">
                 <h4>Seminar om familieplanlegging</h4>
                 <p>
-                  Mange jenter blir tidlig gravide, gjerne helt ned i 14-15 års
-                  alder. Det er vanskelig å få tak i god informasjon om
-                  prevensjonsmidler og seksuell helse. Vi har holdt kurs med
+                  Mange jenter blir gravide i svært ung alder, noen allerede som
+                  14- eller 15-åringer. God informasjon om prevensjon og seksuell
+                  helse kan være vanskelig å få tak i. Vi har holdt kurs sammen med
                   lokalt helsepersonell.
                 </p>
               </div>
