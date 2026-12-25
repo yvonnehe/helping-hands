@@ -19,9 +19,6 @@ async function sendSponsorshipEmailHandler(req: NextApiRequest, res: NextApiResp
                 user: process.env.INFO_EMAIL, // Your email
                 pass: process.env.INFO_PASSWORD, // Your password or app password
             },
-            tls: {
-                ciphers: "SSLv3",
-            },
         });
 
         const mailOptions = {
@@ -52,7 +49,7 @@ async function sendSponsorshipEmailHandler(req: NextApiRequest, res: NextApiResp
         res.status(200).json({ message: "Sponsorship email sent successfully" });
     } catch (error: any) {
         console.error("Failed to send sponsorship email:", error);
-        res.status(500).json({ error: `Failed to send email: ${error.message}` });
+        res.status(500).json({ error: "Failed to send email" });
     }
 }
 

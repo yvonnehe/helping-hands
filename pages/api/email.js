@@ -21,9 +21,6 @@ async function sendEmailHandler(req, res) {
         user: process.env.INFO_EMAIL, // Your email address
         pass: process.env.INFO_PASSWORD, // Your password or app password if 2FA is enabled
       },
-      tls: {
-        ciphers: 'SSLv3'
-      }
     });
 
     const mailOptions = {
@@ -49,7 +46,7 @@ async function sendEmailHandler(req, res) {
     // Return error response if there's an issue
     // Log the error and return an error response directly using res object
     console.error("Failed to send email:", err);
-    res.status(500).json({ error: `Failed to send email: ${err.message}` });
+    res.status(500).json({ error: "Failed to send email" });
   }
 }
 

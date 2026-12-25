@@ -168,9 +168,6 @@ async function registerSponsorHandler(
                 user: process.env.INFO_EMAIL,
                 pass: process.env.INFO_PASSWORD,
             },
-            tls: {
-                ciphers: "SSLv3",
-            },
             connectionTimeout: 8000,
             greetingTimeout: 8000,
             socketTimeout: 8000,
@@ -227,7 +224,7 @@ Helping Hands`,
         console.error("registerSponsor feilet:", error);
 
         return res.status(500).json({
-            error: `Kunne ikke registrere: ${error.message}`,
+            error: "Kunne ikke registrere",
         });
     }
 }

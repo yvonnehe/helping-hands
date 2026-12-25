@@ -29,5 +29,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "~5.9.3"
+  },
+  "resolutions": {
+    "picomatch": "^2.3.2",
+    "source-map-js": "^1.2.2",
+    "@babel/runtime": "^7.26.10"
   }
 }
