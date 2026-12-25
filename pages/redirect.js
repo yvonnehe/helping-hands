@@ -139,7 +139,12 @@ const RedirectPage = () => {
                 console.warn('⚠️ Failed to persist sponsorship owner info:', err);
             }
 
-            await axios.post("/api/sendSponsorshipEmail", data);
+            // formStartedAt lagres sammen med skjemadataene. Eldre lagrede data (fra før
+            // antispam-sjekken) mangler den, og får da et tidspunkt som passerer tidssjekken.
+            await axios.post("/api/sendSponsorshipEmail", {
+                ...data,
+                formStartedAt: data.formStartedAt ?? Date.now() - 60000,
+            });
             console.log("✅ Sponsorship email sent successfully");
 
             localStorage.removeItem("sponsorshipInfo");

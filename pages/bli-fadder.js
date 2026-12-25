@@ -6,7 +6,7 @@ import axios from 'axios';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-//import { sendEmail } from '../utils/send-email';
+import HoneypotField from '../components/HoneypotField';
 
 const schema = yup.object({
   name: yup.string().required('Navn er påkrevd'),
@@ -31,6 +31,8 @@ const BliFadder = () => {
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const successMessageRef = useRef(null);
+  const formStartedAt = useRef(Date.now());
+  const honeypotRef = useRef(null);
   const errorMessageRef = useRef(null);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ const BliFadder = () => {
     console.log("Sending email with data:", data);
     const apiEndpoint = '/api/email';
 
-    axios.post(apiEndpoint, data, {
+    axios.post(apiEndpoint, { ...data, website: honeypotRef.current?.value ?? "", formStartedAt: formStartedAt.current }, {
       headers: {
         'Content-Type': 'application/json',
       },
@@ -100,6 +102,7 @@ const BliFadder = () => {
                 </div>
               )}
               <form onSubmit={handleSubmit(onSubmit)}>
+                <HoneypotField inputRef={honeypotRef} />
                 <div className="form-group">
                   <label htmlFor="name">Navn</label>
                   <input type="text" className={`form-control ${errors.name ? 'errorInput' : ''}`} id="name" autoComplete="name" placeholder="Navn Navnesen" 

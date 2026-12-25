@@ -1,6 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import nodemailer from "nodemailer";
 import * as yup from "yup";
+import {
+    NO_NEWLINES,
+    isHoneypotFilled,
+    isSubmittedTooFast,
+    requirePost,
+} from "../../lib/formGuard";
 
 // Gi funksjonen mer tid på Vercel, så den ikke kuttes ved 10 sekunder.
 // Request-bodyen er svært liten, så det er ingen grunn til å tillate store payloads.
@@ -12,8 +18,6 @@ export const config = {
         },
     },
 };
-
-const MIN_FORM_COMPLETION_TIME_MS = 2000;
 
 type RegistrationType = "fadder" | "fastgiver";
 
@@ -34,7 +38,7 @@ const requestSchema = yup
             .trim()
             .min(2)
             .max(100)
-            .matches(/^[^\r\n]+$/, "Ugyldig navn")
+            .matches(NO_NEWLINES, "Ugyldig navn")
             .required(),
         email: yup
             .string()
@@ -66,12 +70,8 @@ async function registerSponsorHandler(
     req: NextApiRequest,
     res: NextApiResponse,
 ) {
-    if (req.method !== "POST") {
-        res.setHeader("Allow", "POST");
-
-        return res.status(405).json({
-            message: "Method Not Allowed",
-        });
+    if (!requirePost(req, res)) {
+        return;
     }
 
     let body: Body;
@@ -94,7 +94,7 @@ async function registerSponsorHandler(
 
     // Honeypot. Ekte brukere ser eller fyller aldri ut dette feltet.
     // Returner success slik at enkle boter ikke får vite hvorfor de ble blokkert.
-    if (body.website) {
+    if (isHoneypotFilled(body.website)) {
         console.warn("Fadderregistrering blokkert av honeypot");
 
         return res.status(200).json({
@@ -102,17 +102,9 @@ async function registerSponsorHandler(
         });
     }
 
-    const completionTime = Date.now() - body.formStartedAt;
-
-    if (
-        completionTime < MIN_FORM_COMPLETION_TIME_MS ||
-        completionTime < 0
-    ) {
+    if (isSubmittedTooFast(body.formStartedAt)) {
         console.warn(
             "Fadderregistrering avvist: skjema sendt inn for raskt",
-            {
-                completionTime,
-            },
         );
 
         return res.status(429).json({

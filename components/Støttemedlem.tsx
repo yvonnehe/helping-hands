@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import NextHead from "../components/NextHead";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import axios from "axios";
+import HoneypotField from "./HoneypotField";
 
 // Step 2 Schema (Personal Info for Internal Use)
 const step2Schema = yup.object({
@@ -27,6 +28,8 @@ const StotteMedlem = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
     const [formattedPhone, setFormattedPhone] = useState("");
+    const formStartedAt = useRef(Date.now());
+    const honeypotRef = useRef<HTMLInputElement>(null);
     //const amount = 50; // Fixed yearly membership fee
     const amount = 5; // testing with 5 NOK for development
 
@@ -81,6 +84,8 @@ const StotteMedlem = () => {
                     reference: reference,
                     child: "Støttemedlem",
                     amount: 50,
+                    website: honeypotRef.current?.value ?? "",
+                    formStartedAt: formStartedAt.current,
                 });
                 // save to localstorage to send later
                 const sponsorshipInfo = {
@@ -93,6 +98,7 @@ const StotteMedlem = () => {
                     reference: reference,
                     child: "Støttemedlem",
                     amount: 50,
+                    formStartedAt: formStartedAt.current,
                 };
                 localStorage.setItem("sponsorshipInfo", JSON.stringify(sponsorshipInfo));
 
@@ -118,6 +124,7 @@ const StotteMedlem = () => {
                     <div className="row kontakt--padding">
                         <div className="col-md-6">
                             <form onSubmit={step2Form.handleSubmit(handleStep2Submit)} aria-labelledby="support-member-heading">
+                                <HoneypotField inputRef={honeypotRef} />
                                 <h2 id="support-member-heading" tabIndex={0}>Bli støttemedlem</h2>
 
                                 <div className="selected-info-card">

@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import axios from "axios";
+import HoneypotField from "./HoneypotField";
 import { fadderbarnList } from "../data/fadderbarn";
 
 // Step 1 Schema (Child Selection)
@@ -63,6 +64,8 @@ const RecurringPaymentForm = () => {
     const [errorMessage, setErrorMessage] = useState("");
     const [formattedPhone, setFormattedPhone] = useState("");
     const detailsHeadingRef = useRef<HTMLHeadingElement>(null);
+    const formStartedAt = useRef(Date.now());
+    const honeypotRef = useRef<HTMLInputElement>(null);
 
     const searchParams = useSearchParams();
     const child = searchParams.get("child") || "";
@@ -174,6 +177,8 @@ const RecurringPaymentForm = () => {
                     reference: agreementId,
                     child: step1Form.getValues("child"), // Only included in email
                     amount: step1Form.getValues("amount"),
+                    website: honeypotRef.current?.value ?? "",
+                    formStartedAt: formStartedAt.current,
                 });
                 // save to localstorage to send later
                 const sponsorshipInfo = {
@@ -186,6 +191,7 @@ const RecurringPaymentForm = () => {
                     reference: agreementId,
                     child: step1Form.getValues("child"),
                     amount: step1Form.getValues("amount"),
+                    formStartedAt: formStartedAt.current,
                 };
                 localStorage.setItem("sponsorshipInfo", JSON.stringify(sponsorshipInfo));
 
@@ -287,6 +293,8 @@ const RecurringPaymentForm = () => {
                                     <p aria-live="polite" className="sr-only">
                                         You are on the details form.
                                     </p>
+
+                                    <HoneypotField inputRef={honeypotRef} />
 
                                     <h2 id="details-heading" tabIndex={0} ref={detailsHeadingRef}>Fyll inn dine opplysninger</h2>
 

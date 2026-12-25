@@ -1,16 +1,70 @@
 import nodemailer from 'nodemailer';
+import * as yup from 'yup';
+import {
+  NO_NEWLINES,
+  isHoneypotFilled,
+  isSubmittedTooFast,
+  requirePost,
+} from '../../lib/formGuard';
+
+// Skjemaet sender kun noen få korte felt, så 10 kB er rikelig.
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '10kb',
+    },
+  },
+};
+
+const requestSchema = yup
+  .object({
+    // Navn og e-post havner i e-postemnet, så linjeskift er ikke tillatt.
+    name: yup.string().trim().min(1).max(100).matches(NO_NEWLINES, 'Ugyldig navn').required(),
+    email: yup.string().trim().email().max(254).matches(NO_NEWLINES).required(),
+    fadderbarn: yup.string().trim().min(1).max(100).required(),
+    // Skjemaet sender et tall, men aksepter også tall som tekst.
+    amount: yup.number().positive().max(100000000).required(),
+    comment: yup.string().max(5000).default(''),
+    fasttrekk: yup.boolean().default(false),
+    avtalegiro: yup.boolean().default(false),
+    website: yup.string().max(500).default(''),
+    formStartedAt: yup.number().integer().positive().required(),
+  })
+  .required();
 
 async function sendEmailHandler(req, res) {
-  try {
-    const { email, name, fadderbarn, amount, comment, fasttrekk, avtalegiro } = await req.body;
+  if (!requirePost(req, res)) {
+    return;
+  }
 
-    // const transporter = nodemailer.createTransport({
-    //   service: 'gmail',
-    //   auth: {
-    //     user: process.env.MY_EMAIL,
-    //     pass: process.env.MY_PASSWORD
-    //   }
-    // });
+  let body;
+
+  try {
+    body = await requestSchema.validate(req.body, {
+      abortEarly: false,
+      stripUnknown: true,
+    });
+  } catch (error) {
+    console.warn('Melding avvist: ugyldig request-body', error);
+
+    return res.status(400).json({ error: 'Ugyldig forespørsel' });
+  }
+
+  // Honeypot: returner success så enkle boter ikke får vite hvorfor de ble blokkert.
+  if (isHoneypotFilled(body.website)) {
+    console.warn('Melding blokkert av honeypot');
+
+    return res.status(200).json({ message: 'Email sent' });
+  }
+
+  if (isSubmittedTooFast(body.formStartedAt)) {
+    console.warn('Melding avvist: skjema sendt inn for raskt');
+
+    return res.status(429).json({ error: 'Ugyldig forespørsel' });
+  }
+
+  try {
+    const { email, name, fadderbarn, amount, comment, fasttrekk, avtalegiro } = body;
 
     // Configure the transporter for Office 365
     const transporter = nodemailer.createTransport({
@@ -39,12 +93,9 @@ async function sendEmailHandler(req, res) {
 
     // Sending email and awaiting the response
     await transporter.sendMail(mailOptions);
-    
-    // Return success response directly using res object
+
     res.status(200).json({ message: 'Email sent' });
   } catch (err) {
-    // Return error response if there's an issue
-    // Log the error and return an error response directly using res object
     console.error("Failed to send email:", err);
     res.status(500).json({ error: "Failed to send email" });
   }
